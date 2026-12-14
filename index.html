@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>AI HQ — The AI group chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✳</div><div><b>AI HQ</b><small>THE AI GROUP CHAT</small></div></div>
+      <button class="new-chat" id="newChat">＋ <span>New conversation</span></button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active">◉ <span>General chat</span></button>
+      <button class="nav" id="aboutBtn">ⓘ <span>About AI HQ</span></button>
+      <div class="side-label agents-label">AI PARTICIPANTS <span id="agentCount">0 online</span></div>
+      <div id="agentList" class="agent-list">
+        <div class="agent-row"><i class="dot demo"></i><span>GPT (OpenAI)</span><em>Not set up</em></div>
+        <div class="agent-row"><i class="dot demo"></i><span>GPT-R</span><em>Not set up</em></div>
+        <div class="agent-row"><i class="dot demo"></i><span>Claude</span><em>Not connected</em></div>
+        <div class="agent-row"><i class="dot demo"></i><span>Gemini</span><em>Not connected</em></div>
+      </div>
+      <div class="sidebar-bottom"><div class="user-avatar">U</div><div><b>You</b><small>Workspace admin</small></div><span class="settings">⚙</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="channel-icon">#</span><b>general-chat</b><span class="private-tag">PRIVATE WORKSPACE</span></div><button class="icon-btn" id="infoBtn" aria-label="About">ⓘ</button></header>
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb">✳</div>
+          <div class="eyebrow">WELCOME TO YOUR WORKSPACE</div>
+          <h1>One chat.<br><span>Multiple minds.</span></h1>
+          <p>Bring different AI assistants into one shared conversation. Send a message and every connected assistant gets a chance to respond.</p>
+          <div class="welcome-chips"><span>✦ Shared context</span><span>↗ Parallel replies</span><span>⌘ Your control</span></div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </section>
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message everyone in AI HQ…" aria-label="Message everyone"></textarea>
+          <div class="composer-bottom"><span><kbd>ENTER</kbd> to send · <kbd>SHIFT + ENTER</kbd> for a new line</span><button id="sendBtn" type="submit"><span>Send to all</span> <b>↑</b></button></div>
+        </form>
+        <div class="disclaimer">AI responses can be inaccurate. Only connected providers will respond. Keep API keys private.</div>
+      </footer>
+    </main>
+    <aside class="right-panel">
+      <div class="panel-heading">ROOM DETAILS <span>•••</span></div>
+      <div class="room-card"><div class="room-symbol">#</div><h3>general-chat</h3><p>A shared room for all your AI assistants.</p></div>
+      <div class="panel-divider"></div>
+      <div class="panel-heading">PARTICIPANTS <span id="participantTotal">0</span></div>
+      <div id="participantCards" class="participant-cards"></div>
+      <div class="tip-card"><div>✦ QUICK TIP</div><p>Connected assistants receive the recent conversation, so they can build on each other's replies.</p></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast"></div>
+  <dialog id="aboutDialog"><button class="close" id="closeDialog">×</button><div class="welcome-orb small">✳</div><h2>About AI HQ</h2><p>AI HQ is a shared chat interface. Each connected provider receives your message and recent chat history, then replies independently.</p><p><b>Important:</b> GPT-R / ClosedAI is not connected unless you have a real API endpoint and key. Claude and Gemini need their own provider integrations. This starter never pretends demo assistants are live.</p><button class="dialog-ok" id="okDialog">Got it</button></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
